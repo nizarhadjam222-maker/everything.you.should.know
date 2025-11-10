@@ -1,0 +1,134 @@
+/* Light Mode (default) */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 30px;
+  text-align: center;
+  background: #f7f7f7;
+  color: #222;
+  transition: background 0.4s, color 0.4s;
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  transition: background 0.4s, color 0.4s;
+}
+
+/* Dark Mode */
+body.dark {
+  background: #1e1e1e;
+  color: #e5e5e5;
+}
+
+body.dark main {
+  background: #2a2a2a;
+}
+
+/* Gallery */
+.gallery {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.gallery-photo {
+  width: 220px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  transform-origin: center center;
+  transition: transform 350ms cubic-bezier(.2,.8,.2,1),
+              opacity 350ms cubic-bezier(.2,.8,.2,1),
+              box-shadow 350ms;
+  transform: scale(1);
+  opacity: 1;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.gallery .gallery-photo.hovered {
+  transform: scale(1.08);
+  z-index: 5;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+}
+
+.gallery.has-hover .gallery-photo:not(.hovered) {
+  transform: scale(0.88);
+  opacity: 0.82;
+  filter: brightness(0.96);
+}
+
+/* Toggle in Corner */
+.toggle-container {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,0.8);
+  padding: 6px 10px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  z-index: 1000;
+}
+body.dark .toggle-container {
+  background: rgba(40,40,40,0.8);
+}
+
+/* Toggle Switch Style */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 55px;
+  height: 28px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: .4s;
+  border-radius: 28px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #007bff;
+}
+
+input:checked + .slider:before {
+  transform: translateX(26px);
+}
+
+#mode-label {
+  font-size: 14px;
+}
